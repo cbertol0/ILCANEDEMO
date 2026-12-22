@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Il Cane, peluquería y pet shop (demo)</title>
+<meta name="claude:search" content="Demo de rediseño del sitio de Il Cane, peluquería canina y pet shop de Rosario. Tiene un perro 3D que se puede peinar, enjabonar, secar y cortar, una tienda con buscador por frases, carrito que arma el pedido para WhatsApp y reserva de turnos de peluquería. Rosa y azul, con fotos reales de perros.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Peluquería canina y pet shop boutique en Av. San Martín 5440, Rosario. Demo de rediseño.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffb1c4">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preload" href="fuentes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/perro.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./libs/three.module.min.js"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cepillo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="3"/><path d="M6 10v5M10 10v5M14 10v5M18 10v5M12 4V2"/><path d="M9 20h6"/></symbol>
+<symbol id="i-espuma" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5.5"/><circle cx="17" cy="8" r="3.5"/><circle cx="18.500" cy="17.500" r="2"/><path d="M6.500 13a2.600 2.600 0 0 1 2-2"/></symbol>
+<symbol id="i-secador" viewBox="0 0 24 24"><path d="M10 5h3a5 5 0 0 1 0 10h-3L3 13V7z"/><path d="M12 15l1.500 6h3L15 14.500M20 7h2M20.500 10H22M20 13h2"/></symbol>
+<symbol id="i-tijera" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 7.700 20 17M8.500 16.300 20 7"/></symbol>
+<symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-izq" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-der" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-dia" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-son" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6"/></symbol>
+</svg>
+<a class="b saltar" href="#tienda">Ir a la tienda</a>
+<p class="demo">Demo de rediseño para Il Cane. No es el sitio oficial.</p>
+<header>
+  <a class="marca" href="#inicio" aria-label="Il Cane, inicio"><img src="img/logo.webp" alt="" width="64" height="64"></a>
+  <nav aria-label="Secciones"><a href="#tienda">Tienda</a><a href="#peluqueria">Peluquería</a><a href="#ilcanitos">Ilcanitos</a><a href="#local">El local</a></nav>
+  <span class="abierto" id="abierto"><i></i><span></span></span>
+  <button class="bolsa" data-carro aria-label="Abrir el carrito"><svg class="ico"><use href="#i-bolsa"/></svg><span class="cuenta" hidden></span></button>
+</header>
+<main id="inicio">
+<section class="portada" id="portada" aria-label="Presentación">
+  <img class="poster" src="img/perro.webp" alt="Un caniche color canela con collar azul y chapita amarilla" width="700" height="742" fetchpriority="high">
+  <canvas id="perro" aria-hidden="true"></canvas>
+  <div class="hueco"></div>
+  <div class="mesa" role="group" aria-label="Herramientas para peinar al perro">
+    <button class="h" data-u="cepillo" aria-pressed="true"><svg class="ico"><use href="#i-cepillo"/></svg>Cepillo</button>
+    <button class="h" data-u="espuma" aria-pressed="false"><svg class="ico"><use href="#i-espuma"/></svg>Espuma</button>
+    <button class="h" data-u="secador" aria-pressed="false"><svg class="ico"><use href="#i-secador"/></svg>Secador</button>
+    <button class="h" data-u="tijera" aria-pressed="false"><svg class="ico"><use href="#i-tijera"/></svg>Tijera</button>
+    <div class="colores" role="group" aria-label="Color del pelo"></div>
+  </div>
+  <div class="dicho">
+    <h1>Probá peinarlo. Nosotros lo hacemos desde 1995.</h1>
+    <p>Peluquería canina y pet shop boutique en Av. San Martín 5440, Rosario.</p>
+    <div class="acc"><a class="b" href="#peluqueria">Reservar un turno</a><a class="b claro" href="#tienda">Ver la tienda</a></div>
+    <label class="chapita"><span>¿Cómo se llama el tuyo?</span><input id="nombre" maxlength="12" placeholder="Toto" autocomplete="off"></label>
+  </div>
+  <div class="listo" id="listo" role="status"><b></b><span>¿Le toca al de verdad?</span><br><button class="mini" data-ir>Reservar un turno</button><button class="mini" data-denuevo>Despeinar</button></div>
+  <div class="avance" aria-hidden="true"><span id="pct">Peinado 0%</span><span class="riel"><i></i></span><button class="mini" id="sonido" tabindex="-1">Activar sonido</button></div>
+</section>
+<div class="cursor" aria-hidden="true"><svg class="ico"><use href="#i-cepillo"/></svg></div>
+
+<section class="tienda" id="tienda">
+  <div class="pregunta">
+    <h2 id="preg">¿Qué necesita Toto?</h2>
+    <div class="buscar"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><input id="q" type="search" aria-label="Buscar en la tienda" placeholder="Escribilo como se lo dirías a alguien del local" autocomplete="off" enterkeyhint="search"></div>
+    <div class="tira" id="ideas"></div>
+  </div>
+  <div class="filtros"><div class="tira desliza" id="cats" role="group" aria-label="Categoría"></div><div class="tira" id="esp" role="group" aria-label="Para quién"></div></div>
+  <p class="motivo" id="motivo" role="status"></p>
+  <ul class="grilla" id="grilla"></ul>
+  <div class="vermas"><button class="b" id="mas">Ver más productos</button><p class="fuente">En esta demo hay 48 de los 688 productos publicados en ilcanepetshop.com, con los precios del 22 de diciembre de 2026.</p></div>
+</section>
+
+<div class="jauria"><img src="img/jauria.webp" alt="Siete perros recién peinados: dos caniches grandes, un bobtail, un golden, un pomerania, un caniche gris y un schnauzer" width="1180" height="774" loading="lazy"></div>
+<section class="pelu" id="peluqueria">
+  <div class="cab"><h2>Baño, corte, oídos y uñas, con paciencia</h2><p>Elegí lo que necesita y qué día te queda bien. El mensaje se arma solo y sale directo al WhatsApp de turnos.</p></div>
+  <div class="turno">
+    <form class="form" id="turno">
+      <div><label class="lab" for="t-nombre">Nombre de tu perro</label><input class="campo" id="t-nombre" maxlength="24" placeholder="Toto" autocomplete="off"></div>
+      <fieldset><legend>Tamaño</legend><div class="op" id="o-tam"></div></fieldset>
+      <fieldset><legend>Qué le hacemos</legend><div class="op" id="o-serv"></div></fieldset>
+      <fieldset><legend>Día</legend><div class="op dias" id="o-dia"></div></fieldset>
+      <fieldset><legend>Horario</legend><div class="op" id="o-hora"></div></fieldset>
+      <label class="llave"><input type="checkbox" id="traslado"><span>Que lo pasen a buscar<small>Traslados en Zona Sur</small></span></label>
+    </form>
+    <div class="lado"><img src="img/caniche.webp" alt="Un peluquero de Il Cane junto a un caniche gigante blanco y negro sobre la mesa" loading="lazy">
+      <div class="chat"><div class="globo" id="msj" aria-live="polite"></div><a class="b pelota" id="enviar-turno" target="_blank" rel="noopener">Pedir el turno por WhatsApp</a><small>En la demo elegís vos a quién mandarlo. En el sitio real llega al 341 611-0650.</small></div></div>
+  </div>
+  <div class="equipo"><img src="img/equipo.webp" alt="Tres integrantes del equipo de Il Cane con tres pomeranias en la mesa de peluquería" width="1200" height="748" loading="lazy"><div><h3>Las manos que lo van a peinar</h3><p>Cuidado, paciencia y atención personalizada para que se vea y se sienta increíble.</p></div></div>
+</section>
+
+<section class="ilc" id="ilcanitos">
+  <div class="cab"><div><h2>Ilcanitos</h2><p>Así les decimos a los que pasan por acá. Hay muchos más en Instagram, donde nos siguen 19,3 mil personas.</p></div><div class="flechas"><button aria-label="Anteriores" data-r="-1"><svg class="ico"><use href="#i-izq"/></svg></button><button aria-label="Siguientes" data-r="1"><svg class="ico"><use href="#i-der"/></svg></button><a class="b" href="https://www.instagram.com/ilcane_petcenter" target="_blank" rel="noopener">Ver en Instagram</a></div></div>
+  <ul class="rollo" id="rollo" tabindex="0" aria-label="Fotos de ilcanitos">
+    <li><img src="img/il4.webp" alt="Caniche gris con la lengua afuera" loading="lazy"></li><li><img src="img/il2.webp" alt="Salchicha con anteojos rojos redondos y buzo rojo" loading="lazy"></li><li><img src="img/il5.webp" alt="Perro negro y blanco sonriendo con su pechera" loading="lazy"></li><li><img src="img/il1.webp" alt="Chihuahua con buzo amarillo a upa" loading="lazy"></li><li><img src="img/il3.webp" alt="Perro negro recién peinado sobre una manta" loading="lazy"></li><li><img src="img/il6.webp" alt="Caniche blanco esponjoso" loading="lazy"></li>
+  </ul>
+</section>
+
+<section class="local" id="local">
+  <div class="placa"><span>Av. San Martín</span><b>5440</b><span>Rosario</span></div>
+  <div><h2>Pasen los dos</h2>
+    <table class="hs"><tr><th scope="row">Pet shop, lunes a sábados</th><td>9:00 a 19:30</td></tr><tr><th scope="row">Peluquería, lunes a sábados</th><td>9:00 a 17:00</td></tr><tr><th scope="row">Domingos</th><td>Cerrado</td></tr></table>
+    <div class="acc"><a class="b" href="https://www.google.com/maps/search/?api=1&query=Avenida%20San%20Mart%C3%ADn%205440%2C%20Rosario%2C%20Santa%20Fe" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+</section>
+</main>
+<footer><img src="img/logo.webp" alt="Il Cane, estética para mascotas" width="104" height="104"><p>Propuesta de rediseño de Claudio Bertolin. Fotos, productos y datos tomados de ilcanepetshop.com y del Instagram de Il Cane.</p>
+<div class="tel"><a href="https://wa.me/5493416894627" target="_blank" rel="noopener">Pet shop: 341 689-4627</a><a href="https://wa.me/5493416110650" target="_blank" rel="noopener">Turnos: 341 611-0650</a><a href="https://www.instagram.com/ilcane_petcenter" target="_blank" rel="noopener">@ilcane_petcenter</a></div></footer>
+<nav class="barra" aria-label="Accesos"><a href="#tienda"><svg class="ico"><use href="#i-lupa"/></svg>Tienda</a><a href="#peluqueria"><svg class="ico"><use href="#i-dia"/></svg>Turnos</a><button data-carro><svg class="ico"><use href="#i-bolsa"/></svg>Carrito<span class="cuenta" hidden></span></button></nav>
+
+<dialog class="ficha" id="ficha" aria-labelledby="f-n"><button class="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button><div class="in"><div class="foto"><img alt=""></div><div class="txt"><h2 id="f-n"></h2><p class="precio"></p><p class="d"></p><p class="v">El tamaño o el color lo elegís al confirmar.</p><button class="b" id="f-add">Agregar al carrito</button></div></div></dialog>
+<dialog class="carro" id="carro" aria-labelledby="c-t"><button class="cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button><div class="in"><h2 id="c-t">Tu carrito</h2><ul id="items"></ul><div class="pie" id="pie"><fieldset><legend>Cómo lo recibís</legend><div class="op" id="o-ent"></div></fieldset><p class="total"><span>Total</span><span id="total"></span></p><div class="globo" id="msj2"></div><a class="b" id="enviar-pedido" target="_blank" rel="noopener">Enviar el pedido por WhatsApp</a><small>En la demo elegís vos a quién mandarlo. En el sitio real llega al 341 689-4627.</small></div></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
