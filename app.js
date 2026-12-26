@@ -57,7 +57,7 @@ $('#mas').onclick = () => { const antes = cuantos; cuantos += 12; dibujar(); $$(
 
 /* ---------- ficha ---------- */
 const ficha = $('#ficha'), carro = $('#carro'); let actual = null;
-function abrirFicha(p, origen) { actual = p; const f = $('.foto', ficha), im = $('img', f); f.className = 'foto' + (p.f ? ' lleno' : ''); im.src = img(p); im.alt = p.n; $('h2', ficha).textContent = p.n; $('.precio', ficha).textContent = precio(p); $('.d', ficha).textContent = p.d; $('.v', ficha).hidden = !p.v;
+function abrirFicha(p, origen) { actual = p; const f = $('.foto', ficha), im = $('img', f); f.className = 'foto' + (p.f ? ' lleno' : ''); im.src = img(p); im.alt = p.n; $('h2', ficha).textContent = p.n; $('.precio', ficha).textContent = precio(p); $('.d', ficha).textContent = p.d; $('.v', ficha).hidden = !p.v; $('#f-ask').href = 'https://wa.me/?text=' + encodeURIComponent(`Hola, Il Cane. Quiero consultar por ${p.n}.`);
   const oi = origen && $('img', origen); if (!oi || !document.startViewTransition || reducido) return ficha.showModal(); oi.style.viewTransitionName = 'producto'; const t = document.startViewTransition(() => { oi.style.viewTransitionName = ''; im.style.viewTransitionName = 'producto'; ficha.showModal(); }); t.finished.finally(() => im.style.viewTransitionName = ''); }
 $('#f-add').onclick = () => { agregar(actual.id); ficha.close(); carro.showModal(); };
 $$('dialog').forEach(d => { $('.cerrar', d).onclick = () => d.close(); d.addEventListener('click', e => { if (e.target === d) d.close(); }); });
