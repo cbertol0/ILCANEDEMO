@@ -57,3 +57,5 @@ export const IDEAS = [
   ['Hay que bañarlo sin agua', 'sin agua', 'Limpio, sin pasar por la bañera'],
   ['Es su cumpleaños', 'cumple', 'Ideas para el homenajeado'],
 ];
+// Los que aparecen en links.html, en "Lo que viste en Instagram". Se cambian acá con cada posteo.
+export const DESTACADOS = [2177, 3234, 1835, 3264];

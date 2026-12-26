@@ -1,4 +1,5 @@
 import { PRODUCTOS, IDEAS } from './productos.js';
+import { enRosario, cierra, mostrarEstado } from './horario.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pesos = n => '$\u00a0' + n.toLocaleString('es-AR');
@@ -11,10 +12,7 @@ const ico = n => { const s = document.createElementNS('http://www.w3.org/2000/sv
 const transicion = f => document.startViewTransition && !reducido ? document.startViewTransition(f) : (f(), null);
 
 /* ---------- horario de Rosario ---------- */
-const enRosario = (d = new Date()) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(x => [x.type, x.value])); return new Date(+p.year, p.month - 1, +p.day, +p.hour, +p.minute); };
-function estado() { const a = enRosario(), m = a.getHours() * 60 + a.getMinutes(), hab = a.getDay() !== 0, si = hab && m >= 540 && m < 1170; const e = $('#abierto'); e.classList.toggle('no', !si);
-  const manana = a.getDay() === 6 || !hab ? 'el lunes' : 'mañana'; $('span', e).textContent = si ? 'Abierto hasta las 19:30' : hab && m < 540 ? 'Abre hoy a las 9' : `Abre ${a.getDay() === 0 ? 'mañana' : manana} a las 9`; }
-estado(); setInterval(estado, 6e4);
+mostrarEstado($('#abierto'));
 
 /* ---------- nombre de la mascota ---------- */
 let nombre = leer('nombre', ''), perro = null; const comoSeLlama = () => nombre.trim() || 'Toto';
@@ -60,7 +58,7 @@ $('#mas').onclick = () => { const antes = cuantos; cuantos += 12; dibujar(); $$(
 /* ---------- ficha ---------- */
 const ficha = $('#ficha'), carro = $('#carro'); let actual = null;
 function abrirFicha(p, origen) { actual = p; const f = $('.foto', ficha), im = $('img', f); f.className = 'foto' + (p.f ? ' lleno' : ''); im.src = img(p); im.alt = p.n; $('h2', ficha).textContent = p.n; $('.precio', ficha).textContent = precio(p); $('.d', ficha).textContent = p.d; $('.v', ficha).hidden = !p.v;
-  const oi = $('img', origen); if (!document.startViewTransition || reducido) return ficha.showModal(); oi.style.viewTransitionName = 'producto'; const t = document.startViewTransition(() => { oi.style.viewTransitionName = ''; im.style.viewTransitionName = 'producto'; ficha.showModal(); }); t.finished.finally(() => im.style.viewTransitionName = ''); }
+  const oi = origen && $('img', origen); if (!oi || !document.startViewTransition || reducido) return ficha.showModal(); oi.style.viewTransitionName = 'producto'; const t = document.startViewTransition(() => { oi.style.viewTransitionName = ''; im.style.viewTransitionName = 'producto'; ficha.showModal(); }); t.finished.finally(() => im.style.viewTransitionName = ''); }
 $('#f-add').onclick = () => { agregar(actual.id); ficha.close(); carro.showModal(); };
 $$('dialog').forEach(d => { $('.cerrar', d).onclick = () => d.close(); d.addEventListener('click', e => { if (e.target === d) d.close(); }); });
 
@@ -77,7 +75,7 @@ $$('[data-carro]').forEach(b => b.onclick = () => carro.showModal());
 
 /* ---------- turnos ---------- */
 const opcion = (cont, nom, tipo, lista, marcada, f) => { $(cont).append(...lista.map((o, i) => { const v = o.v ?? o, inp = el('input', { type: tipo, name: nom, value: v, checked: marcada.includes(i) }); inp.addEventListener('change', f); return el('label', {}, inp, o.nodo ?? el('span', { textContent: v })); })); };
-const dias = []; { const d = enRosario(); if (d.getHours() >= 16) d.setDate(d.getDate() + 1); while (dias.length < 6) { const fer = (d.getMonth() === 11 && d.getDate() === 25) || (d.getMonth() === 0 && d.getDate() === 1); if (d.getDay() && !fer) { const s = d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', ''); dias.push({ v: d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), nodo: el('span', {}, el('small', { textContent: s[0].toUpperCase() + s.slice(1) }), el('b', { textContent: d.getDate() })) }); } d.setDate(d.getDate() + 1); } }
+const dias = []; { const d = enRosario(); if (d.getHours() >= 16) d.setDate(d.getDate() + 1); while (dias.length < 6) { if (!cierra(d)) { const s = d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', ''); dias.push({ v: d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), nodo: el('span', {}, el('small', { textContent: s[0].toUpperCase() + s.slice(1) }), el('b', { textContent: d.getDate() })) }); } d.setDate(d.getDate() + 1); } }
 const T = $('#turno'); T.addEventListener('submit', e => e.preventDefault());
 function armarTurno() { const v = n => $$(`[name=${n}]:checked`, T).map(i => i.value), s = v('serv').map(x => x.toLowerCase()), lista = s.length > 1 ? s.slice(0, -1).join(', ') + ' y ' + s.at(-1) : s[0]; const hora = { Mañana: 'a la mañana (9 a 12)', Mediodía: 'al mediodía (12 a 14)', Tarde: 'a la tarde (14 a 17)' }[v('hora')[0]];
   const t = `Hola, Il Cane. Quiero un turno para ${nombre.trim() || 'mi perro'}, tamaño ${(v('tam')[0] || '').toLowerCase()}.\n${lista ? 'Necesita ' + lista + '.' : 'Quiero que me asesoren sobre qué necesita.'}\nMe queda bien el ${v('dia')[0]}, ${hora}.${$('#traslado').checked ? '\n¿Lo pueden pasar a buscar? Estoy en Zona Sur.' : ''}`;
@@ -87,6 +85,8 @@ opcion('#o-dia', 'dia', 'radio', dias, [0], armarTurno); opcion('#o-hora', 'hora
 opcion('#o-ent', 'ent', 'radio', ['Envío en Rosario', 'Retiro en el local'], [0], e => { entrega = e.target.value; armarPedido(); });
 $$('.flechas [data-r]').forEach(b => b.onclick = () => $('#rollo').scrollBy({ left: b.dataset.r * innerWidth * .6, behavior: reducido ? 'auto' : 'smooth' }));
 pintarNombre(); dibujar(); dibujarBolsa(); armarTurno();
+// index.html?producto=1835 abre directo esa ficha (lo usan links.html y los links de los posteos)
+{ const p = porId.get(+new URLSearchParams(location.search).get('producto')); if (p) abrirFicha(p); }
 
 /* ---------- sonido sintetizado (apagado hasta que lo piden) ---------- */
 const son = { ctx: null, on: false, iniciar() { const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const canal = (tipo, fr, q) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; s.loop = true; f.type = tipo; f.frequency.value = fr; f.Q.value = q; g.gain.value = 0; s.connect(f).connect(g).connect(c.destination); s.start(); return { f, g }; }; this.cep = canal('bandpass', 2600, .8); this.aire = canal('lowpass', 1100, .4); },
