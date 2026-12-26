@@ -8,7 +8,9 @@
 <meta name="description" content="Peluquería canina y pet shop boutique en Av. San Martín 5440, Rosario. Demo de rediseño.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffb1c4">
-<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="icon" href="img/icono-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fuentes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/perro.webp" as="image">
 <link rel="stylesheet" href="estilo.css">
@@ -32,7 +34,7 @@
 <a class="b saltar" href="#tienda">Ir a la tienda</a>
 <p class="demo">Demo de rediseño para Il Cane. No es el sitio oficial.</p>
 <header>
-  <a class="marca" href="#inicio" aria-label="Il Cane, inicio"><img src="img/logo.webp" alt="" width="64" height="64"></a>
+  <a class="marca" href="#inicio" aria-label="Il Cane, inicio"><picture><source media="(max-width:640px)" srcset="img/logo.svg" width="1000" height="1000"><img src="img/logo-horizontal.svg" alt="" width="1924" height="400"></picture></a>
   <nav aria-label="Secciones"><a href="#tienda">Tienda</a><a href="#peluqueria">Peluquería</a><a href="#ilcanitos">Ilcanitos</a><a href="#local">El local</a></nav>
   <span class="abierto" id="abierto"><i></i><span></span></span>
   <button class="bolsa" data-carro aria-label="Abrir el carrito"><svg class="ico"><use href="#i-bolsa"/></svg><span class="cuenta" hidden></span></button>
@@ -104,7 +106,7 @@
     <div class="acc"><a class="b" href="https://www.google.com/maps/search/?api=1&query=Avenida%20San%20Mart%C3%ADn%205440%2C%20Rosario%2C%20Santa%20Fe" target="_blank" rel="noopener">Cómo llegar</a></div></div>
 </section>
 </main>
-<footer><img src="img/logo.webp" alt="Il Cane, estética para mascotas" width="104" height="104"><p>Propuesta de rediseño de Claudio Bertolin. Fotos, productos y datos tomados de ilcanepetshop.com y del Instagram de Il Cane.</p>
+<footer><img src="img/logo.svg" alt="Il Cane Pet Center" width="104" height="104"><p>Propuesta de rediseño de Claudio Bertolin. Fotos, productos y datos tomados de ilcanepetshop.com y del Instagram de Il Cane.</p>
 <div class="tel"><a href="https://wa.me/5493416894627" target="_blank" rel="noopener">Pet shop: 341 689-4627</a><a href="https://wa.me/5493416110650" target="_blank" rel="noopener">Turnos: 341 611-0650</a><a href="https://www.instagram.com/ilcane_petcenter" target="_blank" rel="noopener">@ilcane_petcenter</a></div></footer>
 <nav class="barra" aria-label="Accesos"><a href="#tienda"><svg class="ico"><use href="#i-lupa"/></svg>Tienda</a><a href="#peluqueria"><svg class="ico"><use href="#i-dia"/></svg>Turnos</a><button data-carro><svg class="ico"><use href="#i-bolsa"/></svg>Carrito<span class="cuenta" hidden></span></button></nav>
 
